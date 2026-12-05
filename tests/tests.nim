@@ -596,6 +596,23 @@ test "Test Script":
   check Rune(0x10FFFF).unicodeScript == UnicodeScript(0)
   check "諸".runeAt(0).unicodeScript() == sptHan
 
+test "Test Script map":
+  check scriptMap("Han") == sptHan
+  check scriptMap("Hiragana") == sptHiragana
+  check scriptMap("Katakana") == sptKatakana
+  check scriptMap("Greek") == sptGreek
+  check scriptMap("Common") == sptCommon
+  check scriptMap("Canadian_Aboriginal") == sptCanadianAboriginal
+  check scriptMap("Nko") == sptNko
+  check scriptMap("Tai_Yo") == sptTaiYo
+  check scriptMap("Han") == "諸".runeAt(0).unicodeScript()
+  doAssertRaises(ValueError):
+    discard scriptMap("han")
+  doAssertRaises(ValueError):
+    discard scriptMap("Hani")
+  doAssertRaises(ValueError):
+    discard scriptMap("")
+
 test "Test all lowerCase":
   var i = 0
   for ca in allLowercase:
